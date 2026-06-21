@@ -1,0 +1,397 @@
+/* ==========================
+   GOOGLE FONT & RESET
+========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    background:linear-gradient(-45deg,#2b1055,#6c5ce7,#ff6b81,#feca57);
+    background-size:400% 400%;
+    animation:bg 12s ease infinite;
+    color:white;
+}
+
+/* Animated Background */
+
+@keyframes bg{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+/* ==========================
+   FLOATING HEARTS
+========================== */
+
+.hearts{
+position:fixed;
+left:0;
+top:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:-1;
+overflow:hidden;
+}
+
+.hearts span{
+position:absolute;
+bottom:-100px;
+font-size:22px;
+animation:float 12s linear infinite;
+opacity:.7;
+}
+
+.hearts span:nth-child(1){left:5%;}
+.hearts span:nth-child(2){left:20%;animation-duration:9s;}
+.hearts span:nth-child(3){left:40%;animation-duration:11s;}
+.hearts span:nth-child(4){left:60%;animation-duration:10s;}
+.hearts span:nth-child(5){left:80%;animation-duration:13s;}
+.hearts span:nth-child(6){left:95%;animation-duration:8s;}
+
+@keyframes float{
+
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+
+}
+
+/* ==========================
+   MAIN CONTAINER
+========================== */
+
+.container{
+
+width:90%;
+max-width:900px;
+
+margin:auto;
+
+padding:60px 20px;
+
+text-align:center;
+
+}
+
+.container h3{
+
+font-size:28px;
+
+color:#ffe66d;
+
+margin-bottom:15px;
+
+}
+
+.container h1{
+
+font-size:60px;
+
+margin-bottom:20px;
+
+text-shadow:0 0 20px rgba(255,255,255,.4);
+
+}
+
+.container p{
+
+font-size:20px;
+
+line-height:1.8;
+
+margin-bottom:40px;
+
+}
+
+/* ==========================
+   SCRATCH CARD
+========================== */
+
+.scratch-box{
+
+position:relative;
+
+width:100%;
+
+max-width:700px;
+
+margin:auto;
+
+background:white;
+
+border-radius:25px;
+
+overflow:hidden;
+
+box-shadow:
+0 15px 40px rgba(0,0,0,.4);
+
+}
+
+.content{
+
+padding:40px;
+
+color:#333;
+
+background:white;
+
+}
+
+.content h2{
+
+font-size:40px;
+
+color:#ff4081;
+
+margin-bottom:25px;
+
+}
+/* ==========================
+   PHOTOS
+========================== */
+
+.photo{
+
+width:100%;
+
+max-width:420px;
+
+height:420px;
+
+object-fit:cover;
+
+border-radius:20px;
+
+margin:30px auto;
+
+display:block;
+
+border:6px solid #ffd166;
+
+box-shadow:
+0 0 25px rgba(255,193,7,.5);
+
+transition:.5s;
+
+}
+
+.photo:hover{
+
+transform:scale(1.03);
+
+box-shadow:
+0 0 40px rgba(255,105,180,.6);
+
+}
+
+/* ==========================
+   QUOTES
+========================== */
+
+.quote{
+
+font-size:24px;
+
+line-height:2;
+
+margin:35px 0;
+
+color:#444;
+
+font-weight:500;
+
+}
+
+.quote b{
+
+color:#ff4081;
+
+font-size:28px;
+
+}
+
+.end{
+
+margin-top:40px;
+
+font-size:42px;
+
+color:#6c5ce7;
+
+text-shadow:
+0 0 15px rgba(108,92,231,.3);
+
+}
+
+/* ==========================
+   SCRATCH CANVAS
+========================== */
+
+#scratch{
+
+position:absolute;
+
+left:0;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+cursor:pointer;
+
+border-radius:25px;
+
+}
+
+/* ==========================
+   SCRATCH TEXT
+========================== */
+
+.scratch-text{
+
+position:absolute;
+
+top:50%;
+
+left:50%;
+
+transform:translate(-50%,-50%);
+
+font-size:40px;
+
+font-weight:bold;
+
+color:white;
+
+letter-spacing:2px;
+
+text-shadow:
+0 0 10px gold,
+0 0 20px orange;
+
+pointer-events:none;
+
+animation:pulse 2s infinite;
+
+}
+
+@keyframes pulse{
+
+0%{
+transform:translate(-50%,-50%) scale(1);
+}
+
+50%{
+transform:translate(-50%,-50%) scale(1.08);
+}
+
+100%{
+transform:translate(-50%,-50%) scale(1);
+}
+
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media(max-width:768px){
+
+.container h1{
+
+font-size:42px;
+
+}
+
+.container h3{
+
+font-size:22px;
+
+}
+
+.container p{
+
+font-size:18px;
+
+}
+
+.content{
+
+padding:25px;
+
+}
+
+.content h2{
+
+font-size:30px;
+
+}
+
+.photo{
+
+height:300px;
+
+}
+
+.quote{
+
+font-size:20px;
+
+}
+
+.quote b{
+
+font-size:22px;
+
+}
+
+.scratch-text{
+
+font-size:26px;
+
+}
+
+.end{
+
+font-size:30px;
+
+}
+
+}
